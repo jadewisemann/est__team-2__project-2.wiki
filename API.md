@@ -27,7 +27,7 @@ async function getMoviesInfo(title, year = '', page = 1) {
   const res = await fetch(`${API_URL}&s=${title}&y=${year}&page=${page}`);
   const json = await res.json();
 ```
-### 결과
+### 결과 예시
 
 ```json
 {
@@ -46,7 +46,21 @@ async function getMoviesInfo(title, year = '', page = 1) {
 }
 ```
 
-## 영화 디테일 받기
+## 영화 상세 정보 요청
+
+### 파라미터
+
+Parameter | Required | Valid Options | Default Value | Description
+-- | -- | -- | -- | --
+i | Optional* |   | <empty> | A valid IMDb ID (e.g. tt1285016)
+t | Optional* |   | <empty> | Movie title to search for.
+type | No | movie, series, episode | <empty> | Type of result to return.
+y | No |   | <empty> | Year of release.
+plot | No | short, full | short | Return short or full plot.
+r | No | json, xml | json | The data type to return.
+callback | No |   | <empty> | JSONP callback name.
+v | No |   | 1 | API version (reserved for future use).
+
 
 ### 요청
 
@@ -57,7 +71,7 @@ async function getMovieDetail(imdbID) {
 }
 ```
 
-### 결과
+### 결과 예시
 
 ```json
 {
