@@ -174,3 +174,85 @@
   ```
 # Sass
 
+## 문법
+
+- `.scss`문법을 쓰세요. 괄호를 생략하는 `.sass` 문법은 쓰지 마세요.
+- `@include`와 일반 css는 논리에 맞춰 순서를 배치하세요.
+  - 위치에 따라 선언 위치가 달라집니다.
+
+## 속성 선언 순서
+
+1. 속성 선언
+
+일반적인 속성 선언이 최상단으로 오게 하세요.
+```scss
+.btn-green {
+  background: green;
+  font-weight: bold;
+}
+```
+
+2. `@include` 선언
+
+그 다음에  `@include`를 모아서 선언하세요.
+
+```scss
+.btn-green {
+  background: green;
+  font-weight: bold;
+  @include transition(background 0.5s ease);
+  // ...
+}
+```
+
+3. 네스팅 선택자
+
+네스팅 선택자(*필요하다면*)는 무조건 최하단에 위치 시키세요.
+네스팅 선택자 뒤에는 어떠한 선언도 있어서는 안됩니다.
+네스팅 안에서도 이러한 선택자 규칙은 유지됩니다.
+
+```scss
+.btn-green {
+  background: green;
+  font-weight: bold;
+  @include transition(background 0.5s ease);
+  // ...
+  .icon {
+    margin-right: 10px;
+  }
+}
+```
+
+## 변수
+
+- 대쉬 케이스 (예: `$my-variable`)를 camelCase와 snake_case 보다 선호합니다.
+- 같은 파일 내에서 사용하도록 의도록 의도된 언더바를 접두사로 붙이는 것은 허용됩니다. (예: `$my_variable`)
+
+## `@mixin`
+
+- 반복을 줄이고, 명확성을 더하고, 복잡성을 추상화 하는데  사용하세요
+  - 남발하지 말고 목적성을 고려하고 설계해야 합니다.
+  - 남발되면 오히려 참조를 왔다갔다 해야해서 읽는데 어렵습니다.
+
+## `@extend`
+
+- 피하세요
+
+## 네스팅
+
+### 선택자를 3단계 이상 중첩하지 마세요.
+
+- 하지 마세요. 중첩된 선택자는 읽기 극히 어렵습니다.
+- html과의 결합성이 너무 높아집니다.
+
+```scss 
+.foo {
+  .bar {
+    .baz {
+      // STOP 
+    }
+  }
+}
+```
+
+
